@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bsvp60ux7gvb2"]
+
+[ext_resource type="Script" uid="uid://dhxnahtbdkuq7" path="res://addons/noteffy/Ui/notes_display.gd" id="1_b7ro5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b7ro5"]
+bg_color = Color(0.16078432, 0.16078432, 0.16078432, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="NotesDisplay" type="Control" unique_id=510793220]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b7ro5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=749737178]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1457792750]
+layout_mode = 2
+
+[node name="MenuButton" type="MenuButton" parent="VBoxContainer/HBoxContainer" unique_id=191346655]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_b7ro5")
+text = "File"
+flat = false
+item_count = 4
+popup/item_0/text = "Reload"
+popup/item_0/id = 0
+popup/item_1/text = "Copy as text"
+popup/item_1/id = 1
+popup/item_2/text = "Export"
+popup/item_2/id = 2
+popup/item_3/text = "Export to"
+popup/item_3/id = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1289442536]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/PanelContainer" unique_id=1990845895]
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="VBoxContainer/PanelContainer/ScrollContainer" unique_id=921131965]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
