@@ -5,3 +5,5 @@ A notes Plugin a simple notes plugin that gathers comments and turn it into a si
 - Exports or copy as texts in markdown format
 - Move to comment line
 - Code inclusion
+## Usage:
+use the TODO and NOTE to mark as a note optionally you can prioritize the TODOs by add WARNING or CRITICAL
