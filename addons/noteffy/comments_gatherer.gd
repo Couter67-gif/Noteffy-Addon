@@ -17,14 +17,14 @@ func _ready() -> void:
 
 func load_comments():
 	all_comements.clear()
-	var folder_colors = ProjectSettings.get_setting("file_customization/folder_colors")
-	for i in folder_colors:
-		if folder_colors[i] == "red":
-			except.append(i )
+	var folder = ProjectSettings.get_setting("noteffy/preferences/excluded_folders")
+	if folder:
+		for i in folder:
+			except.append(i)
 	var search_dirs = get_all_dir()
-	for i in search_dirs:
+	for i in search_dirs: 
 		for f in DirAccess.get_files_at(i):
-			if f.contains(".gd") and not f.contains(".uid"):
+			if f.ends_with(".gd"):
 				parse(i+f)
 
 func get_all_dir() -> PackedStringArray:
@@ -96,14 +96,24 @@ func get_comments_lines(script_string : PackedStringArray) -> Array[Dictionary]:
 func classify(comments : Array):
 	for i in comments:
 		if i["comment_content"].contains("NOTE"):
+			var pos = i["comment_content"].find("NOTE")
 			i["type"] = "NOTE"
 			i["comment_content"] = i["comment_content"].replace("NOTE","")
+			if i["comment_content"].find(":",pos) != -1:
+				if i["comment_content"].find(":",pos) - pos > 1:
+					continue
+				i["comment_content"] = i["comment_content"].erase(i["comment_content"].find(":",pos))
 		elif i["comment_content"].contains("TODO"):
+			var pos = i["comment_content"].find("TODO")
 			i["type"] = "TODO"
 			i["comment_content"] = i["comment_content"].replace("TODO","")
 			if i["comment_content"].contains("DONE"):
 				i["completed"] = true
 				i["comment_content"] = i["comment_content"].replace("DONE","")
+			if i["comment_content"].find(":",pos) != -1:
+				if i["comment_content"].find(":",pos) - pos > 1:
+					continue
+				i["comment_content"] = i["comment_content"].erase(i["comment_content"].find(":",pos))
 			else:
 				i["completed"] = false
 		else:

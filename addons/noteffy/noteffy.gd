@@ -23,19 +23,40 @@ func _enter_tree() -> void:
 	resource_saved.connect(control.reload)
 	
 	var settings = ProjectSettings
-	settings.set_setting("noteffy/export/default_path","")
-	settings.add_property_info({
-		"name" : "noteffy/export/default_path",
-		"type": TYPE_STRING,
-		"hint": PROPERTY_HINT_DIR
-	})
-	settings.set_initial_value("noteffy/export/default_path","")
-	settings.set_setting("noteffy/export/file_name","README")
-	settings.add_property_info({
-		"name" : "noteffy/export/file_name",
-		"type": TYPE_STRING,
-	})
-	settings.set_initial_value("noteffy/export/file_name","README")
+
+	if not settings.has_setting("noteffy/export/default_path"):
+		settings.set_setting("noteffy/export/default_path","")
+		settings.add_property_info({
+			"name" : "noteffy/export/default_path",
+			"type": TYPE_STRING,
+			"hint": PROPERTY_HINT_DIR
+		})
+		settings.set_initial_value("noteffy/export/default_path","")
+
+	if not settings.has_setting("noteffy/export/file_name"):
+		settings.set_setting("noteffy/export/file_name","MyNote")
+		settings.add_property_info({
+			"name" : "noteffy/export/file_name",
+			"type": TYPE_STRING,
+		})
+		settings.set_initial_value("noteffy/export/file_name","MyNote")
+
+	if not settings.has_setting("noteffy/preferences/excluded_folders"):
+		settings.set_setting("noteffy/preferences/excluded_folders",PackedStringArray())
+		settings.add_property_info({
+			"name" : "noteffy/preferences/excluded_folders",
+			"type": TYPE_PACKED_STRING_ARRAY,
+			"hint" : PROPERTY_HINT_DIR,
+		})
+		settings.set_initial_value("noteffy/preferences/excluded_folders",PackedStringArray())
+
+	if not settings.has_setting("noteffy/preferences/export_on_save"):
+		settings.set_setting("noteffy/preferences/export_on_save",false)
+		settings.add_property_info({
+			"name" : "noteffy/preferences/export_on_save",
+			"type": TYPE_BOOL,
+		})
+		settings.set_initial_value("noteffy/preferences/export_on_save",false)
 
 
 func _exit_tree() -> void:

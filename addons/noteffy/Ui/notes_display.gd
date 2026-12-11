@@ -19,6 +19,11 @@ func reload(resource: Resource):
 		return
 	Comments.load_comments()
 	display_comments()
+	if ProjectSettings.get_setting("noteffy/preferences/export_on_save"):
+		Comments.create_md(ProjectSettings.get_setting("noteffy/export/default_path") + ProjectSettings.get_setting("noteffy/export/file_name") + ".md")
+		if not Engine.is_editor_hint():
+			return
+		EditorInterface.get_resource_filesystem().scan()
 
 func _on_menu_button_pressed(id: int):
 	match id:
